@@ -4,13 +4,14 @@ Central source of truth for which sub-account belongs to which bot/function.
 API keys for sub-accounts are stored separately in the encrypted vault
 (config_manager.py) and referenced here by account_id.
 
-SECURITY: This file contains ONLY email identifiers, NEVER API keys.
+SECURITY: Los emails se leen del entorno (PECUNATOR_SUBACCOUNT_<ID>_EMAIL); este archivo NUNCA contiene llaves de API.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import os
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Any, Optional
@@ -18,6 +19,15 @@ from typing import Any, Optional
 _LOG = logging.getLogger("pecunator.core.subaccount_registry")
 
 _REGISTRY_FILE = "subaccount_registry.json"
+
+
+def _email(account_id: str) -> str:
+    """Email de la sub-cuenta, tomado del entorno (no se versiona en el repo).
+
+    Variable: ``PECUNATOR_SUBACCOUNT_<ACCOUNT_ID>_EMAIL``. Vacío si no está definida.
+    Si ya existe ``runtime/data/subaccount_registry.json``, ese archivo tiene prioridad.
+    """
+    return os.environ.get(f"PECUNATOR_SUBACCOUNT_{account_id.upper()}_EMAIL", "").strip()
 
 
 @dataclass
@@ -40,7 +50,7 @@ class SubAccountEntry:
 _DEFAULT_REGISTRY: list[SubAccountEntry] = [
     SubAccountEntry(
         account_id="bluechip",
-        email="etfbluechipexpert_virtual@vfu3gqt4noemail.com",
+        email=_email("bluechip"),
         role="strategy",
         bot_type="louise",
         description="BlueChip long-term accumulation — Louise DCA bot (BTC, ETH, BNB, SOL)",
@@ -51,7 +61,7 @@ _DEFAULT_REGISTRY: list[SubAccountEntry] = [
     ),
     SubAccountEntry(
         account_id="dorothy",
-        email="dorothybot_virtual@j7tmq9bmnoemail.com",
+        email=_email("dorothy"),
         role="bot",
         bot_type="dorothy",
         description="DCA long bot — INACTIVE (migrated to Louise/bluechip)",
@@ -62,7 +72,7 @@ _DEFAULT_REGISTRY: list[SubAccountEntry] = [
     ),
     SubAccountEntry(
         account_id="elphaba",
-        email="elphababot_virtual@js13xxewnoemail.com",
+        email=_email("elphaba"),
         role="bot",
         bot_type="elphaba",
         description="DCA short bot — INACTIVE (migrated to Louise/bluechip)",
@@ -73,7 +83,7 @@ _DEFAULT_REGISTRY: list[SubAccountEntry] = [
     ),
     SubAccountEntry(
         account_id="reserve",
-        email="arq.valenteochoa@gmail.com",
+        email=_email("reserve"),
         role="personal",
         bot_type="",
         description="Personal/Reserve account — emergency capital, manual operations",
