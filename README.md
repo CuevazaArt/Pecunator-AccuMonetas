@@ -129,7 +129,8 @@ All tunables live in `runtime/core/settings.py` and can be overridden with envir
 - [`docs/architecture-next.md`](docs/architecture-next.md) — architecture
 - [`docs/repo-modules-map.md`](docs/repo-modules-map.md) — module map
 - [`docs/main-runtime-boundary.md`](docs/main-runtime-boundary.md) — `main` vs `runtime` boundary
-- [`docs/OPERATOR_MANUAL.md`](docs/OPERATOR_MANUAL.md) and [`docs/INCIDENT_RUNBOOK.md`](docs/INCIDENT_RUNBOOK.md) — operations notes (Spanish)
+- [`docs/OPERATOR_MANUAL.md`](docs/OPERATOR_MANUAL.md) — operations notes (Spanish)
+- [`docs/INCIDENT_RUNBOOK.md`](docs/INCIDENT_RUNBOOK.md) — incident runbook
 - [`scripts/backup/backup_databases.ps1`](scripts/backup/backup_databases.ps1) — SQLite backup script with integrity checks and date rotation
 
 Note: the repository language policy is Spanish for conversation and coordination, English for code, symbols and code comments.
