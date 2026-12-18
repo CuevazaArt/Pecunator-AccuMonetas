@@ -13,8 +13,10 @@ DO NOT add new entries without first revoking the exposed credential.
 # commit 5e1edc29: chart-img API key was hardcoded in runtime/modules/vmo.py.
 # Fixed in the very next commit (4a200ce) by switching to os.environ.get().
 # The vmo.py module was later removed entirely from the codebase.
-# ACTION REQUIRED: revoke/rotate key REDACTED-ROTATED-CHART-IMG-KEY
-# at https://chart-img.com — do not remove this allowlist entry until rotation is confirmed.
+# ACTION REQUIRED: revoke/rotate this chart-img key at https://chart-img.com.
+# The value is intentionally not repeated here: it is still in history in
+# runtime/data/fetch_chart.py (commits 7d142f1..293b474).
+# Do not remove this allowlist entry until rotation is confirmed.
 commits = [
     "5e1edc29a8b22a7b9c4d58016d732aecdb13630f",
 ]
