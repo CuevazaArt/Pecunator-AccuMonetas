@@ -51,3 +51,13 @@ backend.log.*
 # Local market-data caches - never commit
 *.db
 data/vmo/
+
+# Seguridad: secretos, variables de entorno y llaves locales
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+service-account*.json

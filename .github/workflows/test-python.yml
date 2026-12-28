@@ -21,6 +21,9 @@ on:
       - 'tests/**'
       - 'requirements-dev.txt'
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
