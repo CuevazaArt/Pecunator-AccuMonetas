@@ -7,6 +7,9 @@ on:
       - develop
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   enforce-doc-changelog:
     runs-on: ubuntu-latest
